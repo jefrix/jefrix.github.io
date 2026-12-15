@@ -150,6 +150,36 @@
     .feature .meta, .feature .about { color: #3d3118; }
     .feature .name { font-size: clamp(1.8rem, 4vw, 2.4rem); }
     .feature:hover, .feature:focus-visible { background: #e0b65c; border-color: #e0b65c; color: #0e1420; }
+    .novel {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: clamp(7rem, 18vw, 10rem) 1fr;
+      align-items: center;
+      gap: clamp(1rem, 4vw, 2.25rem);
+      padding: clamp(1rem, 3vw, 1.6rem);
+      border: 1px solid #845342;
+      border-radius: var(--radius);
+      background: linear-gradient(115deg, #43272a, #1e202b 60%, var(--elev));
+    }
+    .novel img { display: block; width: 100%; height: auto; box-shadow: 0 6px 18px #0008; }
+    .novel h3 { font: 700 clamp(2.3rem, 6vw, 4rem)/1 var(--serif); margin: .45rem 0 .75rem; }
+    .novel h3 a { color: var(--text); text-decoration: none; }
+    .novel h3 a:hover { color: var(--accent); }
+    .novel p { margin: 0; }
+    .novel-actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .novel-actions a {
+      padding: .7rem 1rem; border: 1px solid var(--accent); border-radius: var(--radius);
+      text-decoration: none; font-size: .9rem; font-weight: 600;
+    }
+    .novel-actions a:first-child, .novel-actions a:hover { background: var(--accent); color: var(--bg); }
+    .novel-actions a:first-child:hover { background: #edc678; }
+    .novel a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    @media (max-width: 540px) {
+      .novel { grid-template-columns: 1fr; text-align: center; }
+      .novel img { max-width: 8rem; margin: auto; }
+      .novel-actions { justify-content: center; }
+      .novel-actions a { flex: 1 1 9rem; }
+    }
     .quiet { opacity: 0.95; }
     footer {
       max-width: 980px;
@@ -180,6 +210,18 @@
     <section id="writing" aria-labelledby="writing-title">
       <h2 id="writing-title"><em>01</em>Writing and inquiry</h2>
       <div class="grid">
+        <article class="novel" aria-labelledby="evolve-title">
+          <a href="/evolve-or-die/"><img src="/evolve-or-die/cover.jpg" width="840" height="1260" alt="Evolve or Die by Jeff Ricks"></a>
+          <div>
+            <p class="meta">Science fiction · Jeff Ricks</p>
+            <h3 id="evolve-title"><a href="/evolve-or-die/">Evolve or Die</a></h3>
+            <p>Six people vanished on Mars. Their shadows remained.</p>
+            <div class="novel-actions">
+              <a href="/evolve-or-die/#trailer">Watch the trailer</a>
+              <a href="/evolve-or-die/#sample">Read an excerpt</a>
+            </div>
+          </div>
+        </article>
         <a class="door feature" href="https://jefrix.github.io/History-Timeline/">
           <span class="meta">Almanac · Nov 2026</span>
           <span class="name">History Timeline</span>
@@ -189,11 +231,6 @@
           <span class="meta">Gothic fiction · Jeff Ricks</span>
           <span class="name">Moby Frankenstein</span>
           <span class="about">Victor Frankenstein brings Captain Ahab back to life. Watch the trailer and read an excerpt →</span>
-        </a>
-        <a class="door" href="/evolve-or-die/">
-          <span class="meta">Science fiction · Jeff Ricks</span>
-          <span class="name">Evolve or Die</span>
-          <span class="about">Six people vanished on Mars. Their shadows remained. Read an excerpt →</span>
         </a>
         <a class="door" href="https://jefrix.github.io/Fieldnotes/">
           <span class="meta">Dispatches · Oct 2026</span>
